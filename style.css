@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8fafc;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(226, 232, 240, 1);
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+.ai-insight {
+    background-color: #f0f7ff;
+    border-left: 4px solid #3b82f6;
+}
+
+/* 隐藏滚动条但保持滚动功能 */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* 优化侧边栏悬停 Tooltip 样式 */
+.tooltip-label {
+    /* 确保背景使用半透明，避免纯黑死板 */
+    background-color: rgba(30, 41, 59, 0.95) !important;
+    backdrop-filter: blur(4px); /* 增加磨砂玻璃感，更现代 */
+    color: white;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+    /* 动画处理 */
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateX(-10px); /* 初始位移 */
+}
+
+/* 侧边栏收缩状态下（w-20），悬停显示并滑入 */
+#sidebar.w-20 .group:hover .tooltip-label {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0); /* 滑入动画 */
+}
+
+/* 头像微小循环跳跃动画 */
+@keyframes breathe-bounce {
+    0%, 100% {
+        transform: translateY(0px) scale(1);
+    }
+    50% {
+        transform: translateY(-3px) scale(1.05);
+    }
+}
+
+.avatar-breathe {
+    animation: breathe-bounce 2s ease-in-out infinite;
+}
+
+/* 侧边栏展开状态下（w-56），强制隐藏 Tooltip */
+#sidebar.w-56 .tooltip-label {
+    display: none !important;
+}
+
+/* 专业标签样式 */
+.major-tag {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    user-select: none;
+}
+
+.major-tag:hover {
+    transform: translateY(-2px);
+}
+
+.major-tag.selected {
+    background-color: #dbeafe;
+    border-color: #3b82f6;
+    box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.2);
+}
