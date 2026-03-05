@@ -59,6 +59,11 @@ body {
     }
 }
 
+/* 确保主内容不被固定顶部导航栏遮挡 */
+main {
+    padding-top: 4rem; /* header 高度 */
+}
+
 .avatar-breathe {
     animation: breathe-bounce 2s ease-in-out infinite;
 }

@@ -290,12 +290,19 @@ function renderSourceChart(containerId) {
                 return html;
             }
         },
-        grid: { left: 5, right: 5, top: 15, bottom: 5 },
+        grid: { left: 10, right: 10, top: 5, bottom: 25 },
         xAxis: { 
             type: 'category', 
             boundaryGap: false,
             data: ['周一', '周二', '周三', '周四', '周五', '周六', '周日'],
-            show: false 
+            show: true,
+            axisLine: { show: false }, // 不显示轴线，保持简洁
+            axisTick: { show: false }, // 不显示刻度线
+            axisLabel: {
+                color: '#94a3b8', // 使用浅灰色
+                fontSize: 10,
+                margin: 10 // 文字与图表的间距
+            }
         },
         yAxis: { type: 'value', show: false },
         series: [
